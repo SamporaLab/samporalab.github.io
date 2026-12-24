@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KDKMP Sampora - Belanja Warung</title>
+<style>
+  :root {
+    --merah: #b3122e;
+    --merah-muda: #d9828f;
+    --abu: #f4f4f5;
+    --teks: #1f1f1f;
+    --garis: #e4e4e7;
+    --putih: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--teks);
+    background: var(--putih);
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--putih);
+    border-bottom: 1px solid var(--garis);
+    padding: 10px 12px;
+  }
+  .logo { height: 44px; display: block; }
+  .baris-cari {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .search {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .cart-btn {
+    border: none;
+    background: none;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--teks);
+    white-space: nowrap;
+  }
+  nav {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  nav button {
+    border: none;
+    background: none;
+    padding: 4px 0;
+    cursor: pointer;
+    color: #52525b;
+    white-space: nowrap;
+  }
+  nav button.aktif {
+    color: var(--merah);
+    font-weight: 700;
+    border-bottom: 2px solid var(--merah);
+  }
+  main { padding: 12px; max-width: 900px; margin: 0 auto; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  .kartu {
+    border: 1px solid var(--garis);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--putih);
+  }
+  .gambar {
+    height: 90px;
+    border-radius: 8px;
+    background: var(--abu);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 800; color: #a1a1aa;
+  }
+  .nama { font-weight: 700; font-size: 14px; line-height: 1.3; min-height: 36px; }
+  .harga { color: var(--merah); font-weight: 700; font-size: 15px; }
+  .stok { font-size: 12px; color: #71717a; }
+  .stok.menipis { color: #c2410c; }
+  .stok.habis { color: #a1a1aa; }
+  button.tambah {
+    background: var(--merah);
+    color: var(--putih);
+    border: none;
+    border-radius: 8px;
+    padding: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.tambah:disabled { background: var(--merah-muda); cursor: not-allowed; }
+  button.simpan {
+    background: var(--putih);
+    color: var(--teks);
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  button.simpan.aktif { color: var(--merah); border-color: var(--merah); }
+  .kosong { color: #71717a; padding: 24px 0; text-align: center; }
+  .halaman h2 { color: var(--merah); margin-top: 0; }
+  .halaman p, .halaman li { line-height: 1.6; font-size: 15px; }
+  .halaman details { border-bottom: 1px solid var(--garis); padding: 10px 0; }
+  .halaman summary { cursor: pointer; font-weight: 600; }
+
+  .fab {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    background: #25d366;
+    color: var(--putih);
+    border: none;
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+    cursor: pointer;
+    z-index: 20;
+  }
+
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.45);
+    display: none;
+    z-index: 30;
+  }
+  .overlay.terbuka { display: flex; align-items: flex-end; justify-content: center; }
+  .panel {
+    background: var(--putih);
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 16px 16px 0 0;
+    padding: 16px;
+  }
+  @media (min-width: 640px) {
+    .overlay.terbuka { align-items: center; }
+    .panel { border-radius: 16px; }
+  }
+  .panel h3 { margin: 0 0 10px; }
+  .baris-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--garis);
+    font-size: 14px;
+  }
+  .qty { display: flex; align-items: center; gap: 6px; }
+  .qty button {
+    width: 28px; height: 28px;
+    border: 1px solid var(--garis);
+    background: var(--putih);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .total { font-weight: 700; font-size: 16px; margin: 12px 0; display: flex; justify-content: space-between; }
+  label { display: block; font-size: 13px; font-weight: 600; margin-top: 10px; }
+  input, textarea {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    font-size: 14px;
+    margin-top: 4px;
+    font-family: inherit;
+  }
+  .aksi { display: flex; gap: 8px; margin-top: 14px; }
+  .aksi button { flex: 1; padding: 11px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; }
+  .btn-kirim { background: #25d366; color: #fff; }
+  .btn-tutup { background: var(--abu); color: var(--teks); }
+  .pesan-error { color: #b91c1c; font-size: 13px; margin-top: 8px; display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <img class="logo" src="logo_sampora.png" alt="Logo KDKMP Sampora">
+  <div class="baris-cari">
+    <input class="search" id="cari" type="search" placeholder="Cari produk...">
+    <button class="cart-btn" id="btnKeranjang">Keranjang (<span id="jumlahKeranjang">0</span>)</button>
+  </div>
+  <nav>
+    <button class="aktif" data-tab="katalog">Katalog</button>
+    <button data-tab="favorit">Favorit</button>
+    <button data-tab="faq">FAQ</button>
+    <button data-tab="tentang">Tentang &amp; kontak</button>
+  </nav>
+</header>
+
+<main>
+  <section id="katalog">
+    <div class="grid" id="gridProduk"></div>
+    <p class="kosong" id="katalogKosong" style="display:none;">Produk tidak ditemukan.</p>
+  </section>
+
+  <section id="favorit" style="display:none;">
+    <div class="grid" id="gridFavorit"></div>
+    <p class="kosong" id="favoritKosong">Belum ada produk favorit.</p>
+  </section>
+
+  <section id="faq" class="halaman" style="display:none;">
+    <h2>Pertanyaan yang sering diajukan</h2>
+    <details>
+      <summary>Bagaimana cara memesan?</summary>
+      <p>Pilih produk, tekan "Tambah ke keranjang", lalu buka keranjang, isi nama dan alamat warung, dan kirim pesanan lewat WhatsApp.</p>
+    </details>
+    <details>
+      <summary>Apakah pesanan langsung diproses?</summary>
+      <p>Pesanan dikirim ke WhatsApp pengurus koperasi. Pengurus akan mengonfirmasi ketersediaan dan total pembayaran.</p>
+    </details>
+    <details>
+      <summary>Bagaimana jika stok habis?</summary>
+      <p>Produk dengan stok habis tidak bisa dipesan. Stok diperbarui oleh pengurus koperasi.</p>
+    </details>
+  </section>
+
+  <section id="tentang" class="halaman" style="display:none;">
+    <h2>Tentang &amp; kontak</h2>
+    <p>KDKMP Sampora menyediakan kebutuhan rumah tangga dan barang warung untuk anggota dan warga sekitar.</p>
+    <p>Contact person WhatsApp: <strong>0812-9018-5754</strong></p>
+  </section>
+</main>
+
+<button class="fab" id="fabWa">Chat WhatsApp</button>
+
+<div class="overlay" id="overlayKeranjang">
+  <div class="panel">
+    <h3>Keranjang belanja</h3>
+    <div id="isiKeranjang"></div>
+    <div class="total"><span>Total</span><span id="totalHarga">Rp0</span></div>
+
+    <label>Nama
+      <input id="inpNama" type="text" placeholder="Nama lengkap">
+    </label>
+    <label>Nama warung dan alamat
+      <input id="inpAlamat" type="text" placeholder="Nama warung dan alamat">
+    </label>
+    <label>Catatan (opsional)
+      <textarea id="inpCatatan" rows="2" placeholder="Contoh: kirim sore hari"></textarea>
+    </label>
+
+    <p class="pesan-error" id="pesanError">Isi nama dan alamat, dan pastikan keranjang tidak kosong.</p>
+
+    <div class="aksi">
+      <button class="btn-tutup" id="btnTutup">Tutup</button>
+      <button class="btn-kirim" id="btnKirim">Kirim ke WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ====== PENGATURAN ======
+  const NOMOR_WA = "6281290185754";
+  const NAMA_TOKO = "KDKMP Sampora";
+
+  // ====== DAFTAR PRODUK (dari Tabel_Harga_2312.xlsx) ======
+  // [id, nama, harga, stok]
+  const DATA = [
+    [1, "LPG 3 kg", 16000, 10],
+    [2, "SPHP", 59000, 174],
+    [3, "Siip 0,9", 18800, 282],
+    [4, "Siip 1,8", 86500, 86],
+    [5, "Tepung Siip 1 Kg", 9000, 91],
+    [6, "Mila 1 kg", 10500, 237],
+    [7, "Fortune 1 L", 20800, 895],
+    [8, "Fortune 2 L", 40800, 295],
+    [9, "Mama Lemon Nipis", 8500, 19],
+    [10, "Ekonomi Pencuci Piring", 7500, 34],
+    [11, "Daia Powder Booster", 15900, 24],
+    [12, "Raja Gula 1 kg", 17500, 48],
+    [13, "Blueband 5 in L", 7000, 60],
+    [14, "Blueband Sachet 18 gr", 10000, 24],
+    [15, "Santan Kara 65 ml", 5000, 72],
+    [16, "Downy Mystique 24 ml", 12000, 52],
+    [17, "Downy Mystique 550 ml", 26000, 16],
+    [18, "Downy Passion 550 ml", 26000, 16],
+    [19, "Soklin Liquid 770 ml", 17000, 11],
+    [20, "Oral B All R.123 M40 3's", 22000, 24],
+    [21, "UHT Milk Cream 225 ml Matcha", 7200, 48],
+    [22, "UHT Milk Cream 225 ml Chocolate", 7200, 24],
+    [23, "UHT Milk Cream 225 ml Strawberry", 7200, 24],
+    [24, "UHT Milk Cream 225 ml Fullcream", 7200, 24],
+    [25, "UHT Milk Marie Regal 125 ml", 4000, 40],
+    [26, "UHT Milk Marie Strawberry 125 ml", 4000, 40],
+    [27, "UHT Milk Marie Cokelat 125 ml", 4000, 40],
+    [28, "Golda Cappuccino BTL 200 ml", 3500, 113],
+    [29, "Floridina Orange 350 ml", 3000, 115],
+    [30, "Caffino RTD Milky Espresso 150 ml", 6000, 9],
+    [31, "Caffino RTD Oat Cappuccino 150 ml", 6000, 10],
+    [32, "Caffino RTD Oat Marie Latte 150 ml", 6000, 12],
+    [33, "MT Aquviva BTL 700 ml", 2900, 298],
+    [34, "Hydro Plus Isotonic 350 ml", 5000, 23],
+    [35, "Fox's Berries OFW bag 125 g", 7000, 22],
+    [36, "Fox's Fruits OFW bag 125 g", 7000, 18],
+    [37, "Sariwangi Asli RL TB", 6500, 48],
+    [38, "Tubruk Gadjah", 16500, 23],
+    [39, "Sedaap kecap", 23700, 11],
+    [40, "Sedaap Ayam Bawang", 2900, 199],
+    [41, "Sedaap Goreng", 3000, 192],
+    [42, "Sedaap Soto", 2900, 195],
+    [43, "Oral B Shiny", 4800, 24],
+    [44, "Pantene SHP AD 10 gr", 10500, 45],
+    [45, "Pantene SHP AD 145 gr", 29500, 24],
+    [46, "Pantene SHP HairFall 10 gr", 10500, 45],
+    [47, "Rejoice SHP AD 135 ml", 28000, 24],
+    [48, "Rejoice SHP Rich 10 gr", 10500, 45],
+    [49, "Downy Sunrise 24 ml", 12000, 51],
+    [50, "Downy Sunrise 550 ml", 26000, 15],
+    [51, "H&S Cool menthol 145 ml", 34800, 24],
+    [52, "H&S Cool menthol 10 gr", 10500, 45]
+  ];
+  const PRODUK = DATA.map(([id, nama, harga, stok]) => ({ id, nama, harga, stok, satuan: "pcs" }));
+
+  // ====== STATUS (disimpan di memori halaman) ======
+  const keranjang = {};
+  const favorit = new Set();
+
+  const rupiah = n => "Rp" + n.toLocaleString("id-ID");
+  const $ = id => document.getElementById(id);
+
+  function inisial(nama) {
+    return nama.split(" ").slice(0, 2).map(k => k[0]).join("").toUpperCase();
+  }
+
+  function kelasStok(p) {
+    if (p.stok <= 0) return "habis";
+    if (p.stok <= 5) return "menipis";
+    return "";
+  }
+
+  function teksStok(p) {
+    if (p.stok <= 0) return "Stok habis";
+    if (p.stok <= 5) return "Stok menipis: " + p.stok + " " + p.satuan;
+    return "Stok " + p.stok + " " + p.satuan;
+  }
+
+  function kartuProduk(p) {
+    const habis = p.stok <= 0;
+    const adaFavorit = favorit.has(p.id);
+    return `
+      <div class="kartu">
+        <div class="gambar">${inisial(p.nama)}</div>
+        <div class="nama">${p.nama}</div>
+        <div class="harga">${rupiah(p.harga)}</div>
+        <div class="stok ${kelasStok(p)}">${teksStok(p)}</div>
+        <button class="tambah" data-aksi="tambah" data-id="${p.id}" ${habis ? "disabled" : ""}>
+          ${habis ? "Stok habis" : "Tambah ke keranjang"}
+        </button>
+        <button class="simpan ${adaFavorit ? "aktif" : ""}" data-aksi="favorit" data-id="${p.id}">
+          ${adaFavorit ? "♥ Tersimpan" : "♡ Simpan"}
+        </button>
+      </div>`;
+  }
+
+  function renderKatalog() {
+    const kata = $("cari").value.trim().toLowerCase();
+    const hasil = PRODUK.filter(p => p.nama.toLowerCase().includes(kata));
+    $("gridProduk").innerHTML = hasil.map(kartuProduk).join("");
+    $("katalogKosong").style.display = hasil.length ? "none" : "block";
+  }
+
+  function renderFavorit() {
+    const daftar = PRODUK.filter(p => favorit.has(p.id));
+    $("gridFavorit").innerHTML = daftar.map(kartuProduk).join("");
+    $("favoritKosong").style.display = daftar.length ? "none" : "block";
+  }
+
+  function jumlahTotal() {
+    return Object.values(keranjang).reduce((a, b) => a + b, 0);
+  }
+
+  function renderHeader() {
+    $("jumlahKeranjang").textContent = jumlahTotal();
+  }
+
+  function renderKeranjang() {
+    const baris = [];
+    let total = 0;
+    for (const id in keranjang) {
+      const p = PRODUK.find(x => x.id == id);
+      if (!p) continue;
+      const jml = keranjang[id];
+      total += jml * p.harga;
+      baris.push(`
+        <div class="baris-item">
+          <div style="flex:1">${p.nama}<br><span style="color:#71717a">${rupiah(p.harga)} / ${p.satuan}</span></div>
+          <div class="qty">
+            <button data-aksi="kurang" data-id="${p.id}">−</button>
+            <span>${jml}</span>
+            <button data-aksi="tambah-keranjang" data-id="${p.id}" ${jml >= p.stok ? "disabled" : ""}>+</button>
+          </div>
+        </div>`);
+    }
+    $("isiKeranjang").innerHTML = baris.length
+      ? baris.join("")
+      : '<p class="kosong">Keranjang masih kosong.</p>';
+    $("totalHarga").textContent = rupiah(total);
+  }
+
+  function tambahKeKeranjang(id) {
+    const p = PRODUK.find(x => x.id === id);
+    if (!p || p.stok <= 0) return;
+    const sekarang = keranjang[id] || 0;
+    if (sekarang >= p.stok) return;
+    keranjang[id] = sekarang + 1;
+    renderHeader();
+  }
+
+  function kurangiKeranjang(id) {
+    if (!keranjang[id]) return;
+    keranjang[id]--;
+    if (keranjang[id] === 0) delete keranjang[id];
+    renderHeader();
+    renderKeranjang();
+  }
+
+  function bukaKeranjang() {
+    renderKeranjang();
+    $("pesanError").style.display = "none";
+    $("overlayKeranjang").classList.add("terbuka");
+  }
+
+  function tutupKeranjang() {
+    $("overlayKeranjang").classList.remove("terbuka");
+  }
+
+  function kirimWa() {
+    const nama = $("inpNama").value.trim();
+    const alamat = $("inpAlamat").value.trim();
+    const catatan = $("inpCatatan").value.trim();
+    const isi = [];
+    let total = 0;
+    for (const id in keranjang) {
+      const p = PRODUK.find(x => x.id == id);
+      if (!p) continue;
+      const jml = keranjang[id];
+      total += jml * p.harga;
+      isi.push(`- ${p.nama} x${jml} = ${rupiah(jml * p.harga)}`);
+    }
+
+    if (!nama || !alamat || isi.length === 0) {
+      $("pesanError").style.display = "block";
+      return;
+    }
+
+    let pesan = `Halo ${NAMA_TOKO}, saya mau pesan:\n\n`;
+    pesan += isi.join("\n");
+    pesan += `\n\nTotal: ${rupiah(total)}`;
+    pesan += `\n\nNama: ${nama}`;
+    pesan += `\nWarung & alamat: ${alamat}`;
+    if (catatan) pesan += `\nCatatan: ${catatan}`;
+
+    window.open(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`, "_blank");
+  }
+
+  // ====== EVENT ======
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-aksi]");
+    if (!t || t.disabled) return;
+    const id = parseInt(t.dataset.id, 10);
+    switch (t.dataset.aksi) {
+      case "tambah":
+        tambahKeKeranjang(id);
+        renderHeader();
+        break;
+      case "tambah-keranjang":
+        tambahKeKeranjang(id);
+        renderKeranjang();
+        break;
+      case "kurang":
+        kurangiKeranjang(id);
+        break;
+      case "favorit":
+        favorit.has(id) ? favorit.delete(id) : favorit.add(id);
+        renderKatalog();
+        renderFavorit();
+        break;
+    }
+  });
+
+  $("cari").addEventListener("input", renderKatalog);
+  $("btnKeranjang").addEventListener("click", bukaKeranjang);
+  $("fabWa").addEventListener("click", () => {
+    window.open(`https://wa.me/${NOMOR_WA}`, "_blank");
+  });
+  $("btnTutup").addEventListener("click", tutupKeranjang);
+  $("btnKirim").addEventListener("click", kirimWa);
+  $("overlayKeranjang").addEventListener("click", e => {
+    if (e.target.id === "overlayKeranjang") tutupKeranjang();
+  });
+
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("aktif"));
+      btn.classList.add("aktif");
+      const tab = btn.dataset.tab;
+      ["katalog", "favorit", "faq", "tentang"].forEach(s => {
+        $(s).style.display = s === tab ? "" : "none";
+      });
+      if (tab === "favorit") renderFavorit();
+    });
+  });
+
+  // ====== INIT ======
+  renderKatalog();
+  renderHeader();
+</script>
+</body>
+</html>
