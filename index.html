@@ -203,7 +203,7 @@
 <body>
 
 <header>
-  <img class="logo" src="logo-sampora.png" alt="Logo KDKMP Sampora">
+  <img class="logo" src="logo_sampora.png" alt="Logo KDKMP Sampora">
   <div class="baris-cari">
     <input class="search" id="cari" type="search" placeholder="Cari produk...">
     <button class="cart-btn" id="btnKeranjang">Keranjang (<span id="jumlahKeranjang">0</span>)</button>
@@ -338,7 +338,7 @@
     [51, "H&S Cool menthol 145 ml", 34800, 24],
     [52, "H&S Cool menthol 10 gr", 10500, 45]
   ];
-  const PRODUK = DATA.map(([id, nama, harga, stok]) => ({ id, nama, harga, stok, satuan: "pcs" }));
+  const PRODUK = DATA.map(([id, nama, harga, stok, gambar = ""]) => ({ id, nama, harga, stok, satuan: "pcs" }));
 
   // ====== STATUS (disimpan di memori halaman) ======
   const keranjang = {};
