@@ -261,8 +261,8 @@
     <label>Nama
       <input id="inpNama" type="text" placeholder="Nama lengkap">
     </label>
-    <label>Nama warung dan alamat
-      <input id="inpAlamat" type="text" placeholder="Nama warung dan alamat">
+    <label>Nama pelanggan dan alamat
+      <input id="inpAlamat" type="text" placeholder="Nama pelanggan dan alamat">
     </label>
     <label>Catatan (opsional)
       <textarea id="inpCatatan" rows="2" placeholder="Contoh: kirim sore hari"></textarea>
@@ -476,7 +476,7 @@
     pesan += isi.join("\n");
     pesan += `\n\nTotal: ${rupiah(total)}`;
     pesan += `\n\nNama: ${nama}`;
-    pesan += `\nWarung & alamat: ${alamat}`;
+    pesan += `\nPelanggan & alamat: ${alamat}`;
     if (catatan) pesan += `\nCatatan: ${catatan}`;
 
     window.open(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`, "_blank");
