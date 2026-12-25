@@ -366,9 +366,12 @@
   function kartuProduk(p) {
     const habis = p.stok <= 0;
     const adaFavorit = favorit.has(p.id);
+    const isiGambar = p.gambar
+    ? '<img src="{p.gambar}" alt="{p.nama}" loading="lazy" onerror="this.parentElement.textContent='${inisial(p.nama)}'">'
+    : inisial(p.nama);
     return `
       <div class="kartu">
-        <div class="gambar">${inisial(p.nama)}</div>
+        <div class="gambar">${isigambar}</div>
         <div class="nama">${p.nama}</div>
         <div class="harga">${rupiah(p.harga)}</div>
         <div class="stok ${kelasStok(p)}">${teksStok(p)}</div>
