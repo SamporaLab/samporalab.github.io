@@ -203,7 +203,7 @@
 <body>
 
 <header>
-  <img class="logo" src="logo_sampora.png" alt="Logo KDKMP Sampora">
+  <img class="logo" src="logo-sampora.png" alt="Logo KDKMP Sampora">
   <div class="baris-cari">
     <input class="search" id="cari" type="search" placeholder="Cari produk...">
     <button class="cart-btn" id="btnKeranjang">Keranjang (<span id="jumlahKeranjang">0</span>)</button>
@@ -235,18 +235,18 @@
     </details>
     <details>
       <summary>Apakah pesanan langsung diproses?</summary>
-      <p>Pesanan dikirim ke WhatsApp pengurus koperasi. Pengurus akan mengonfirmasi ketersediaan dan total pembayaran.</p>
+      <p>Pesanan dikirim ke WhatsApp Admin KDKMP Sampra. Admin akan mengonfirmasi ketersediaan dan total pembayaran.</p>
     </details>
     <details>
       <summary>Bagaimana jika stok habis?</summary>
-      <p>Produk dengan stok habis tidak bisa dipesan. Stok diperbarui oleh pengurus koperasi.</p>
+      <p>Produk dengan stok habis tidak bisa dipesan. Stok diperbarui oleh KDKMP Sampora.</p>
     </details>
   </section>
 
   <section id="tentang" class="halaman" style="display:none;">
     <h2>Tentang &amp; kontak</h2>
-    <p>KDKMP Sampora menyediakan kebutuhan rumah tangga dan barang warung untuk anggota dan warga sekitar.</p>
-    <p>Contact person WhatsApp: <strong>0812-9018-5754</strong></p>
+    <p>KDKMP Sampora menyediakan kebutuhan rumah tangga dan barang untuk anggota dan warga sekitar.</p>
+    <p>Contact person WhatsApp: <strong>0898-4495-217</strong></p>
   </section>
 </main>
 
@@ -279,24 +279,24 @@
 
 <script>
   // ====== PENGATURAN ======
-  const NOMOR_WA = "6281290185754";
+  const NOMOR_WA = "628984495217";
   const NAMA_TOKO = "KDKMP Sampora";
 
   // ====== DAFTAR PRODUK (dari Tabel_Harga_2312.xlsx) ======
   // [id, nama, harga, stok]
   const DATA = [
-    [1, "LPG 3 kg", 16000, 10],
-    [2, "SPHP", 59000, 174],
-    [3, "Siip 0,9", 18800, 282],
-    [4, "Siip 1,8", 86500, 86],
+    [1, "LPG 3 kg", 16000, 24, "lpg-3kg.png"],
+    [2, "BERAS SPHP 5 Kg", 59000, 174, "SPHP.png"],
+    [3, "Siip 900 ml", 18800, 282],
+    [4, "Siip 1800 ml", 86500, 86],
     [5, "Tepung Siip 1 Kg", 9000, 91],
-    [6, "Mila 1 kg", 10500, 237],
+    [6, "Tepung Mila 1 kg", 10500, 237],
     [7, "Fortune 1 L", 20800, 895],
     [8, "Fortune 2 L", 40800, 295],
     [9, "Mama Lemon Nipis", 8500, 19],
     [10, "Ekonomi Pencuci Piring", 7500, 34],
     [11, "Daia Powder Booster", 15900, 24],
-    [12, "Raja Gula 1 kg", 17500, 48],
+    [12, "Raja Gula 1 kg", 17500, 48, "rajagula.png"],
     [13, "Blueband 5 in L", 7000, 60],
     [14, "Blueband Sachet 18 gr", 10000, 24],
     [15, "Santan Kara 65 ml", 5000, 72],
