@@ -338,7 +338,7 @@
     [51, "H&S Cool menthol 145 ml", 34800, 24],
     [52, "H&S Cool menthol 10 gr", 10500, 45]
   ];
-  const PRODUK = DATA.map(([id, nama, harga, stok, gambar = ""]) => ({ id, nama, harga, stok, satuan: "pcs" }));
+  const PRODUK = DATA.map(([id, nama, harga, stok, gambar = ""]) => ({ id, nama, harga, stok, gambar, satuan: "pcs" }));
 
   // ====== STATUS (disimpan di memori halaman) ======
   const keranjang = {};
