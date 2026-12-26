@@ -209,17 +209,42 @@
 <body>
 
 <header>
-  <img class="logo" src="logo_sampora.png" alt="Logo KDKMP Sampora">
-  <div class="baris-cari">
-    <input class="search" id="cari" type="search" placeholder="Cari produk...">
-    <button class="cart-btn" id="btnKeranjang">Keranjang (<span id="jumlahKeranjang">0</span>)</button>
+  <div class="header-top">
+    <div class="brand-group">
+      <img class="logo" src="logo_sampora.png" alt="Logo KDKMP Sampora">
+      <div class="garis-pemisah"></div>
+      <img class="logo-sun" src="logo_samporasun.png" alt="SamporaSun">
+    </div>
+
+    <button class="cart-btn" id="btnKeranjang" type="button" aria-label="Buka keranjang">
+      <div class="cart-ikon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="20" r="1.5"></circle>
+          <circle cx="18" cy="20" r="1.5"></circle>
+          <path d="M2 3h3l2.6 11.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 7H6"></path>
+        </svg>
+        <span class="cart-badge" id="jumlahKeranjang">0</span>
+      </div>
+      <span class="cart-label">Keranjang</span>
+    </button>
   </div>
-  <nav>
-    <button class="aktif" data-tab="katalog">Katalog</button>
-    <button data-tab="favorit">Favorit</button>
-    <button data-tab="faq">FAQ</button>
-    <button data-tab="tentang">Tentang &amp; kontak</button>
-  </nav>
+
+  <div class="header-bawah">
+    <div class="kotak-cari">
+      <svg class="ikon-cari" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input class="search" id="cari" type="search" placeholder="Cari produk...">
+    </div>
+
+    <nav>
+      <button class="aktif" data-tab="katalog">Katalog</button>
+      <button data-tab="favorit">Favorit</button>
+      <button data-tab="faq">FAQ</button>
+      <button data-tab="tentang">Tentang &amp; kontak</button>
+    </nav>
+  </div>
 </header>
 
 <main>
@@ -309,15 +334,15 @@
     [16, "Downy Mystique 24 ml", 12000, 52, "dowmyren.jpg"],
     [17, "Downy Mystique 550 ml", 26000, 16, "dowmy550.jpg"],
     [18, "Downy Passion 550 ml", 26000, 16],
-    [19, "Soklin Liquid 770 ml", 17000, 11],
-    [20, "Oral B All R.123 M40 3's", 22000, 24],
-    [21, "UHT Milk Cream 225 ml Matcha", 7200, 48],
-    [22, "UHT Milk Cream 225 ml Chocolate", 7200, 24],
-    [23, "UHT Milk Cream 225 ml Strawberry", 7200, 24],
-    [24, "UHT Milk Cream 225 ml Fullcream", 7200, 24],
-    [25, "UHT Milk Marie Regal 125 ml", 4000, 40],
-    [26, "UHT Milk Marie Strawberry 125 ml", 4000, 40],
-    [27, "UHT Milk Marie Cokelat 125 ml", 4000, 40],
+    [19, "Soklin Liquid 770 ml", 17000, 11, "sk770.jpg"],
+    [20, "Oral B All R.123 M40 3's", 22000, 24, "oralB.jpg"],
+    [21, "UHT Milk Cream 225 ml Matcha", 7200, 48, "maca.jpg"],
+    [22, "UHT Milk Cream 225 ml Chocolate", 7200, 24, "coco.jpg"],
+    [23, "UHT Milk Cream 225 ml Strawberry", 7200, 24, "straw.jpg"],
+    [24, "UHT Milk Cream 225 ml Fullcream", 7200, 24, "cream.jpg"],
+    [25, "UHT Milk Marie Regal 125 ml", 4000, 40, "prrmar.jpg"],
+    [26, "UHT Milk Marie Strawberry 125 ml", 4000, 40, "prrstr.jp"],
+    [27, "UHT Milk Marie Cokelat 125 ml", 4000, 40, "prrco.jpg"],
     [28, "Golda Cappuccino BTL 200 ml", 3500, 113],
     [29, "Floridina Orange 350 ml", 3000, 115],
     [30, "Caffino RTD Milky Espresso 150 ml", 6000, 9],
