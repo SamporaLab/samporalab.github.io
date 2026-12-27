@@ -331,6 +331,16 @@
   .btn-kirim { background: #25d366; color: #fff; }
   .btn-tutup { background: var(--abu); color: var(--teks); }
   .pesan-error { color: #b91c1c; font-size: 13px; margin-top: 8px; display: none; }
+  .gear-putar {
+    font-size: 56px;
+    display: inline-block;
+    animation: putar 4s linear infinite;
+    margin-bottom: 8px;
+  }
+  @keyframes putar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
 </style>
 </head>
 <body>
@@ -368,6 +378,7 @@
     <nav>
       <button class="aktif" data-tab="katalog">Katalog</button>
       <button data-tab="favorit">Favorit</button>
+      <button data-tab="tanihub">TaniHub</button>
       <button data-tab="faq">FAQ</button>
       <button data-tab="tentang">Tentang &amp; kontak</button>
     </nav>
@@ -385,6 +396,11 @@
     <p class="kosong" id="favoritKosong">Belum ada produk favorit.</p>
   </section>
 
+  <section id="tanihub" class="halaman" style="display:none; text-align:center; padding:48px 16px;">
+  <div class="gear-putar">⚙️</div>
+  <h2>TaniHub</h2>
+  <p>Halaman ini sedang dalam proses pengembangan.</p>
+</section>
   <section id="faq" class="halaman" style="display:none;">
     <h2>Pertanyaan yang sering diajukan</h2>
     <details>
@@ -684,7 +700,7 @@
       document.querySelectorAll("nav button").forEach(b => b.classList.remove("aktif"));
       btn.classList.add("aktif");
       const tab = btn.dataset.tab;
-      ["katalog", "favorit", "faq", "tentang"].forEach(s => {
+      ["katalog", "favorit", "tanihub", "faq", "tentang"].forEach(s => {
         $(s).style.display = s === tab ? "" : "none";
       });
       if (tab === "favorit") renderFavorit();
