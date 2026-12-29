@@ -344,11 +344,14 @@
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
   }
- .btn-tambah, .btn-fav, .cart-btn, .btn-kirim, .btn-tutup {
-    transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+ button {
+    transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
   }
-  .btn-tambah:active, .btn-fav:active, .cart-btn:active, .btn-kirim:active, .btn-tutup:active {
-    transform: scale(0.95);
+  button:active {
+    transform: scale(0.92) !important;
+  }
+  button:hover {
+    filter: brightness(1.06);
   }
 </style>
 </head>
@@ -452,7 +455,16 @@
     </label>
 
     <p class="pesan-error" id="pesanError">Isi nama dan alamat, dan pastikan keranjang tidak kosong.</p>
+<p class="pesan-error" id="pesanError">Isi nama dan alamat, dan pastikan keranjang tidak kosong.</p>
 
+<p style="font-size:12px; color:#57534e; margin:8px 0 12px; font-style:italic;">
+  *Catatan: pengiriman dilakukan di jam 13.00–15.00
+</p>
+
+<div class="aksi">
+  <button class="btn-tutup" id="btnTutup">Tutup</button>
+  <button class="btn-kirim" id="btnKirim">Kirim ke WhatsApp</button>
+</div>
     <div class="aksi">
       <button class="btn-tutup" id="btnTutup">Tutup</button>
       <button class="btn-kirim" id="btnKirim">Kirim ke WhatsApp</button>
@@ -664,6 +676,7 @@
     pesan += `\n\nNama: ${nama}`;
     pesan += `\nPelanggan & alamat: ${alamat}`;
     if (catatan) pesan += `\nCatatan: ${catatan}`;
+    pesan += "\n\n*Catatan: pengiriman dilakukan di jam 13.00–15.00";
 
     window.open(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`, "_blank");
   }
