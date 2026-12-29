@@ -344,6 +344,12 @@
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
   }
+ .btn-tambah, .btn-fav, .cart-btn, .btn-kirim, .btn-tutup {
+    transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-tambah:active, .btn-fav:active, .cart-btn:active, .btn-kirim:active, .btn-tutup:active {
+    transform: scale(0.95);
+  }
 </style>
 </head>
 <body>
